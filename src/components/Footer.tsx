@@ -24,9 +24,9 @@ const columns: { heading: string; links: { label: string; to?: string; hash?: st
   {
     heading: 'Legal',
     links: [
-      { label: 'Privacy', to: '/coming-soon' },
-      { label: 'Terms of Service', to: '/coming-soon' },
-      { label: 'Accessibility', to: '/coming-soon' },
+      { label: 'Privacy', to: '/privacy' },
+      { label: 'Terms of Service', to: '/terms' },
+      { label: 'Accessibility', to: '/accessibility' },
     ],
   },
 ]
