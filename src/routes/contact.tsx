@@ -4,6 +4,7 @@ import { Icon, type IconName } from '~/components/icons'
 import { PageHero } from '~/components/PageHero'
 import { Reveal } from '~/components/primitives'
 import { site } from '~/lib/site'
+import { submitWaitlist } from '~/lib/waitlist'
 import { seo } from '~/utils/seo'
 
 export const Route = createFileRoute('/contact')({
@@ -47,14 +48,47 @@ const channels: { icon: IconName; label: string; value: string; href: string; no
 function Contact() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [city, setCity] = useState('Houston, TX')
   const [topic, setTopic] = useState('General inquiry')
   const [message, setMessage] = useState('')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'fallback'>('idle')
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault()
+  const mailtoUrl = () => {
     const subject = encodeURIComponent(`${topic} — ${name}`)
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCity: ${city}\n\n${message}`)
+    return `mailto:${site.email}?subject=${subject}&body=${body}`
+  }
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    setStatus('sending')
+    const interest =
+      topic === 'Downloading the app'
+        ? 'app'
+        : topic === 'Becoming a business partner'
+          ? 'business'
+          : topic === 'Driving with Urban Goodz'
+            ? 'driver'
+            : 'other'
+
+    const res = await submitWaitlist({
+      full_name: name.trim(),
+      email: email.trim(),
+      city: city.trim() || 'Houston, TX',
+      interest,
+      message: `[${topic}] ${message.trim()}`,
+      source: 'contact_page',
+      page: '/contact',
+      consent: true,
+    })
+
+    if (res.ok) {
+      setStatus('done')
+      setMessage('')
+    } else {
+      setStatus('fallback')
+      window.location.href = mailtoUrl()
+    }
   }
 
   return (
@@ -141,6 +175,11 @@ function Contact() {
 
           <Reveal delay={120}>
             <form onSubmit={onSubmit} className="rounded-[2rem] border border-line bg-white/80 p-8 shadow-card md:p-10">
+              {status === 'done' && (
+                <div role="status" className="mb-6 rounded-2xl border border-seasoning/40 bg-cream/80 p-4 text-sm text-ug-black">
+                  <strong className="font-display font-bold">Message received!</strong> Our team has logged your inquiry and will reply to {email}.
+                </div>
+              )}
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-sm font-semibold text-ug-black">Your name</span>
@@ -164,20 +203,32 @@ function Contact() {
                   />
                 </label>
               </div>
-              <label className="mt-5 block">
-                <span className="mb-1.5 block text-sm font-semibold text-ug-black">I’m reaching out about</span>
-                <select
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                  className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ug-black focus:border-seasoning"
-                >
-                  <option>General inquiry</option>
-                  <option>Downloading the app</option>
-                  <option>Becoming a business partner</option>
-                  <option>Driving with Urban Goodz</option>
-                  <option>Press & media</option>
-                </select>
-              </label>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-semibold text-ug-black">City</span>
+                  <input
+                    required
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="Houston, TX"
+                    className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ug-black placeholder:text-ug-black/35 focus:border-seasoning"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-sm font-semibold text-ug-black">I’m reaching out about</span>
+                  <select
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ug-black focus:border-seasoning"
+                  >
+                    <option>General inquiry</option>
+                    <option>Downloading the app</option>
+                    <option>Becoming a business partner</option>
+                    <option>Driving with Urban Goodz</option>
+                    <option>Press & media</option>
+                  </select>
+                </label>
+              </div>
               <label className="mt-5 block">
                 <span className="mb-1.5 block text-sm font-semibold text-ug-black">Message</span>
                 <textarea
@@ -189,12 +240,16 @@ function Contact() {
                   className="w-full resize-none rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ug-black placeholder:text-ug-black/35 focus:border-seasoning"
                 />
               </label>
-              <button type="submit" className="btn btn-primary mt-7 w-full">
-                Send message
+              <button type="submit" disabled={status === 'sending'} className="btn btn-primary mt-7 w-full">
+                {status === 'sending' ? 'Sending…' : 'Send message'}
                 <Icon name="arrow-up-right" size={18} />
               </button>
               <p className="mt-4 text-center text-xs text-ug-black/60">
-                Opens your email app addressed to {site.email} — we reply personally.
+                Submits directly to our team or you can email{' '}
+                <a href={mailtoUrl()} className="underline hover:text-seasoning-600">
+                  {site.email}
+                </a>
+                .
               </p>
             </form>
           </Reveal>

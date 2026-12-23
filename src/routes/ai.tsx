@@ -178,7 +178,7 @@ function AiTeam() {
           <div className="mx-auto mt-16 grid max-w-3xl gap-6 sm:grid-cols-2">
             <Reveal immediate delay={200}>
               <PortraitFrame
-                initial="E"
+                initial="M"
                 name="Monique"
                 role="Local Lifestyle Concierge"
                 src="/images/ai/monique.jpg"
@@ -434,7 +434,7 @@ function AiTeam() {
             <Reveal delay={100} className="rounded-3xl border border-line bg-white p-8 shadow-card">
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-seasoning/15 text-seasoning-600 font-display font-bold">
-                  E
+                  M
                 </span>
                 <div>
                   <h3 className="font-display text-xl font-bold text-ug-black">Monique in Action</h3>
