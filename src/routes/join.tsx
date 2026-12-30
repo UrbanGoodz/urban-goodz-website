@@ -14,11 +14,13 @@ import {
 import { site } from '~/lib/site'
 import { seo } from '~/utils/seo'
 
-type JoinSearch = { as: Audience; category?: string; vehicleType?: string }
+type JoinSearch = { as?: Audience; category?: string; vehicleType?: string }
 
 export const Route = createFileRoute('/join')({
   validateSearch: (search: Record<string, unknown>): JoinSearch => ({
-    as: isAudience(search.as) ? search.as : 'app',
+    // Left out when absent: filling in a default makes the server redirect
+    // /join to /join?as=app, and the prerender then saves an empty page.
+    as: isAudience(search.as) ? search.as : undefined,
     // Lets a persona-specific link (e.g. "Creator" -> business + category)
     // pre-fill the matching dropdown. Only known option strings are accepted.
     category:
@@ -50,7 +52,7 @@ export const Route = createFileRoute('/join')({
 })
 
 function Join() {
-  const { as, category, vehicleType } = Route.useSearch()
+  const { as = 'app', category, vehicleType } = Route.useSearch()
   const cfg = audienceConfig[as]
 
   return (

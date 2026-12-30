@@ -27,6 +27,7 @@ const columns: { heading: string; links: { label: string; to?: string; hash?: st
       { label: 'Privacy', to: '/privacy' },
       { label: 'Terms of Service', to: '/terms' },
       { label: 'Accessibility', to: '/accessibility' },
+      { label: 'Delete Account', to: '/account-deletion' },
     ],
   },
 ]

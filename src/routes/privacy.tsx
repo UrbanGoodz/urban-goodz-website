@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { PageHero } from '~/components/PageHero'
 import { Reveal } from '~/components/primitives'
 import { site } from '~/lib/site'
@@ -53,6 +53,10 @@ function PrivacyPolicy() {
               <a href={`mailto:${site.email}`} className="font-semibold text-seasoning-600 underline">
                 {site.email}
               </a>
+              . See{' '}
+              <Link to="/account-deletion" className="font-semibold text-seasoning-600 underline">
+                how to delete your account and what is kept
+              </Link>
               .
             </p>
           </Reveal>
