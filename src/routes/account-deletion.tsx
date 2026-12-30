@@ -58,8 +58,9 @@ function AccountDeletion() {
               </li>
             </ol>
             <p className="text-sm leading-relaxed">
-              If you have an order in progress, you can delete your account once it is finished.
-              Deleting an account cannot be undone.
+              Deleting an account cannot be undone. The app will ask you to finish a few things first
+              if you have an open order, booking or roadside request, money in your wallet, earnings
+              we still owe you, or a payment you started in the last day.
             </p>
 
             <h2 className={h2}>If you can’t use the app</h2>
@@ -73,26 +74,41 @@ function AccountDeletion() {
             <h2 className={h2}>What is deleted</h2>
             <ul className={`list-disc ${list}`}>
               <li>Your account, including your name, email, phone number and sign-in details</li>
-              <li>Your in-app chat contact record</li>
-              <li>Your comments on creator reels, creators you follow, and events you saved</li>
+              <li>Your profile photo, saved addresses, cart and wish list</li>
+              <li>Saved prescriptions, and prescription photos attached to past orders</li>
+              <li>Fashion Fit photos and measurements</li>
+              <li>Your chats with drivers, stores and support, and your chats with Skylar</li>
+              <li>ID details and photos you gave us for roadside help</li>
+              <li>Photos you added to reviews and refund requests</li>
+              <li>Your creator page and reels, and your comments on creator reels</li>
             </ul>
+            <p className="text-sm leading-relaxed">
+              Most of this happens right away. Some photos can take up to a day.
+            </p>
 
-            <h2 className={h2}>What is not deleted automatically</h2>
+            <h2 className={h2}>What we keep</h2>
             <ul className={`list-disc ${list}`}>
               <li>
-                Order, payment and refund records, including the delivery details on those orders. We
-                keep these for accounting, refunds, disputes and legal requirements.
+                Order, payment, refund, wallet, trip and booking records, for accounting, disputes and
+                legal requirements. We remove your name, contact details and exact address from them.
               </li>
-              <li>Saved addresses, wallet and loyalty history, and recent searches</li>
-              <li>Photos, files and messages you sent, including chats with Skylar</li>
-              <li>Fashion Fit photos and measurements</li>
-              <li>ID details and photos you gave us for roadside help</li>
-              <li>Reviews and community posts</li>
+              <li>The words of your reviews and community posts, without your name</li>
+              <li>
+                Roadside safety reports. If a report is open on a request you were part of, we keep
+                your ID and the details of that request until the report is closed, then delete them.
+              </li>
+              <li>Records that show you agreed to our terms or passed an age check</li>
+              <li>
+                Copies in our backups until those backups are replaced, and records held by companies
+                that handle payments and messages for us, under their own rules
+              </li>
             </ul>
 
             <h2 className={h2}>Ask us to remove other data</h2>
             <p className="text-sm leading-relaxed">
-              You can ask us to remove any of the data above, with or without deleting your account.
+              You can ask us to remove data with or without deleting your account. If you deleted your
+              account before December 30, 2026, some of your data may still be here, and you can ask us
+              to remove it.
               Email <SupportEmail subject="Delete my data" /> with the subject “Delete my data” and
               tell us what you want removed. If we have to keep something, such as a payment record,
               we will tell you.
