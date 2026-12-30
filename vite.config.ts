@@ -19,6 +19,9 @@ export default defineConfig({
         enabled: true,
         crawlLinks: true,
         failOnError: true,
+        // One file per page: links that differ only by ?query or #hash would
+        // otherwise overwrite the same index.html.
+        filter: ({ path }) => !/[?#]/.test(path),
       },
     }),
     viteReact(),
